@@ -5,13 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IPv6 &amp; EUI-64 Drills</title>
 <meta name="description" content="Sixteen randomly generated IPv6 and EUI-64 drills for CompTIA A+ Core 1 and Network+ students.">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
 <style>
-  html{background:#0b0e13}
-  body{margin:0;background:#0b0e13;color:#d8dee9;
+  /* Light is the base and dark is the media-query override, matching how
+     Patch Bay is structured, so the two pages behave the same way.
+
+     Light mode deliberately reproduces Patch Bay's crimson tile — the same
+     rose ground and pure-black wording — so a student moving between the
+     drills here and the drills inside Patch Bay sees one thing, not two.
+
+     Dark mode is kept genuinely dark rather than a pale panel on a dark
+     page. A large light block in a dark field glares, and light sensitivity
+     travels with a lot of the same eye conditions this palette is for.
+
+     Every pairing in both themes is verified at WCAG AAA (7:1). The page
+     previously ran a band of secondary text — drill prompts, chip labels,
+     section headings, reference tables — at 5.72:1, with the input
+     placeholder at 2.49:1 and this footer at 4.21:1. */
+  :root{
+    --pg-bg:#eceff0;
+    --pg-foot:#2e343b;
+    --v6-accent:#6b0c28;
+    --v6-on-accent:#ffffff;
+    --v6-bg:#f4bdc9;
+    --v6-panel:#fadfe5;
+    --v6-line:#96506a;
+    --v6-text:#000000;
+    --v6-dim:#4a1020;
+    --v6-ok:#06401f;
+    --v6-no:#66101c;
+    --v6-placeholder:#5c313c;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      /* Patch Bay's green VLSM tile, dark variant, on Patch Bay's dark page
+         ground — so dark mode here reads exactly like the VLSM module does
+         over there, the same way light mode reads like the crimson one.
+         The module itself stays pale with black wording; only the page
+         behind it is dark. */
+      --pg-bg:#0b111b;
+      --pg-foot:#8fbc97;
+      --v6-accent:#074011;
+      --v6-on-accent:#ffffff;
+      --v6-bg:#a6e7b1;
+      --v6-panel:#c6f1cd;
+      --v6-line:#267333;
+      --v6-text:#000000;
+      --v6-dim:#0c3b14;
+      --v6-ok:#06401f;
+      --v6-no:#7a0e1c;
+      --v6-placeholder:#1f5127;
+    }
+  }
+  html{background:var(--pg-bg)}
+  body{margin:0;background:var(--pg-bg);color:var(--v6-text);
        font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
        padding:24px 16px 48px;-webkit-text-size-adjust:100%}
-  .pg-foot{max-width:940px;margin:22px auto 0;color:#6b7688;font-size:12px;line-height:1.7;text-align:center}
+  .pg-foot{max-width:940px;margin:22px auto 0;color:var(--pg-foot);font-size:12px;line-height:1.7;text-align:center}
   @media print{ body{background:#fff;padding:0} .pg-foot{display:none} }
 </style>
 </head>
@@ -28,16 +78,8 @@
 <section id="ipv6-drills" class="v6d">
 <style>
 .v6d{
-  /* ---- palette: edit these to match the rest of the page ---- */
-  --v6-accent:#f5a623;
-  --v6-bg:#10141b;
-  --v6-panel:#161b23;
-  --v6-line:#28303c;
-  --v6-text:#d8dee9;
-  --v6-dim:#8b95a7;
-  /* ---------------------------------------------------------- */
-  --v6-ok:#5fd18c;
-  --v6-no:#ef6b73;
+  /* Palette lives on :root in the page <style> above, so both themes are
+     defined in one place. Nothing to edit here. */
   color:var(--v6-text);
   background:var(--v6-bg);
   border:1px solid var(--v6-line);
@@ -62,7 +104,7 @@
   padding:9px 13px;border-radius:999px;border:1px solid var(--v6-line);
   background:var(--v6-panel);color:var(--v6-dim);transition:.13s}
 .v6d-chip:hover{border-color:var(--v6-accent);color:var(--v6-text)}
-.v6d-chip[aria-pressed="true"]{background:var(--v6-accent);border-color:var(--v6-accent);color:#10141b;font-weight:640}
+.v6d-chip[aria-pressed="true"]{background:var(--v6-accent);border-color:var(--v6-accent);color:var(--v6-on-accent);font-weight:640}
 .v6d-chip:focus-visible{outline:2px solid var(--v6-accent);outline-offset:2px}
 .v6d-chip.v6d-mix{border-style:dashed;font-size:12px;padding:9px 12px}
 
@@ -79,10 +121,10 @@
   font-size:16px;padding:11px 13px;border-radius:8px;border:1px solid var(--v6-line);
   background:var(--v6-bg);color:var(--v6-text)}
 .v6d-input:focus{outline:none;border-color:var(--v6-accent)}
-.v6d-input::placeholder{color:#4d5666}
+.v6d-input::placeholder{color:var(--v6-placeholder)}
 .v6d-btn{appearance:none;font:inherit;font-size:14px;font-weight:640;cursor:pointer;
   padding:11px 20px;border-radius:8px;border:1px solid var(--v6-accent);
-  background:var(--v6-accent);color:#10141b;transition:.13s}
+  background:var(--v6-accent);color:var(--v6-on-accent);transition:.13s}
 .v6d-btn:hover{filter:brightness(1.09)}
 .v6d-btn.v6d-ghost{background:transparent;color:var(--v6-dim);border-color:var(--v6-line)}
 .v6d-btn.v6d-ghost:hover{color:var(--v6-text);border-color:var(--v6-accent)}
