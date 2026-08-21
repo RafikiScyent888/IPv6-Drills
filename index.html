@@ -6,6 +6,12 @@
 <title>IPv6 &amp; EUI-64 Drills</title>
 <meta name="description" content="Sixteen randomly generated IPv6 and EUI-64 drills for CompTIA A+ Core 1 and Network+ students.">
 <meta name="color-scheme" content="light dark">
+<script>
+  /* Runs before first paint: without it a saved dark choice flashes light on
+     every load, which is exactly the jolt this palette exists to avoid. */
+  (function(){try{var t=localStorage.getItem("ipv6drills-theme");
+    if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
 <style>
   /* Light is the base and dark is the media-query override, matching how
      Patch Bay is structured, so the two pages behave the same way.
@@ -25,6 +31,7 @@
   :root{
     --pg-bg:#eceff0;
     --pg-foot:#2e343b;
+    --pg-accent:#6b0c28;
     --v6-accent:#6b0c28;
     --v6-on-accent:#ffffff;
     --v6-bg:#f4bdc9;
@@ -45,6 +52,7 @@
          behind it is dark. */
       --pg-bg:#0b111b;
       --pg-foot:#8fbc97;
+      --pg-accent:#a6e7b1;
       --v6-accent:#074011;
       --v6-on-accent:#ffffff;
       --v6-bg:#a6e7b1;
@@ -57,6 +65,56 @@
       --v6-placeholder:#1f5127;
     }
   }
+  /* An explicit choice from the toggle beats the OS setting, in both
+     directions — same three-way pattern Patch Bay uses. */
+  :root[data-theme="light"]{
+    --pg-bg:#eceff0;
+    --pg-foot:#2e343b;
+    --pg-accent:#6b0c28;
+    --v6-accent:#6b0c28;
+    --v6-on-accent:#ffffff;
+    --v6-bg:#f4bdc9;
+    --v6-panel:#fadfe5;
+    --v6-line:#96506a;
+    --v6-text:#000000;
+    --v6-dim:#4a1020;
+    --v6-ok:#06401f;
+    --v6-no:#66101c;
+    --v6-placeholder:#5c313c;
+  }
+  :root[data-theme="dark"]{
+    --pg-bg:#0b111b;
+    --pg-foot:#8fbc97;
+    --pg-accent:#a6e7b1;
+    --v6-accent:#074011;
+    --v6-on-accent:#ffffff;
+    --v6-bg:#a6e7b1;
+    --v6-panel:#c6f1cd;
+    --v6-line:#267333;
+    --v6-text:#000000;
+    --v6-dim:#0c3b14;
+    --v6-ok:#06401f;
+    --v6-no:#7a0e1c;
+    --v6-placeholder:#1f5127;
+  }
+
+  /* Toggle sits in the page shell, not inside the drop-in module, so the
+     module keeps its "no browser storage, drop anywhere" promise. */
+  .pg-bar{max-width:940px;margin:0 auto;display:flex;justify-content:flex-end}
+  .pg-toggle{appearance:none;display:inline-flex;align-items:center;gap:.55em;cursor:pointer;
+    font:inherit;font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;
+    background:transparent;border:1px solid var(--pg-foot);color:var(--pg-foot);
+    border-radius:999px;padding:.5em .9em}
+  .pg-toggle:hover{border-color:var(--pg-accent);color:var(--pg-accent)}
+  .pg-toggle:focus-visible{outline:2px solid var(--pg-accent);outline-offset:2px}
+  .pg-toggle__track{width:2.1em;height:1.1em;border-radius:999px;border:1px solid currentColor;
+    position:relative;flex:0 0 auto}
+  .pg-toggle__thumb{position:absolute;top:50%;left:.13em;transform:translateY(-50%);
+    width:.72em;height:.72em;border-radius:50%;background:currentColor;transition:left .15s ease}
+  .pg-toggle[aria-pressed="true"] .pg-toggle__thumb{left:calc(100% - .85em)}
+  .pg-toggle__label{min-width:3.1em;text-align:left}
+  @media print{ .pg-bar{display:none} }
+
   html{background:var(--pg-bg)}
   body{margin:0;background:var(--pg-bg);color:var(--v6-text);
        font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -66,6 +124,13 @@
 </style>
 </head>
 <body>
+
+<div class="pg-bar">
+  <button class="pg-toggle" id="pgToggle" type="button" aria-pressed="false">
+    <span class="pg-toggle__track"><span class="pg-toggle__thumb"></span></span>
+    <span class="pg-toggle__label" id="pgToggleLabel">Dark</span>
+  </button>
+</div>
 
 <!-- ============================ BEGIN DROP-IN ============================ -->
 <!--
@@ -1110,6 +1175,31 @@
 <p class="pg-foot">
   Study aid for CompTIA A+ Core 1 and Network+ students. Not affiliated with or endorsed by CompTIA&reg;.
 </p>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement;
+  var btn=document.getElementById("pgToggle");
+  var label=document.getElementById("pgToggleLabel");
+  var KEY="ipv6drills-theme";
+  function systemTheme(){
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function apply(theme){
+    root.setAttribute("data-theme",theme);
+    btn.setAttribute("aria-pressed", theme==="light" ? "true" : "false");
+    label.textContent = theme==="light" ? "Light" : "Dark";
+    try{ localStorage.setItem(KEY,theme); }catch(e){ /* storage unavailable */ }
+  }
+  var saved=null;
+  try{ saved=localStorage.getItem(KEY); }catch(e){ /* storage unavailable */ }
+  apply(saved==="light"||saved==="dark" ? saved : (root.getAttribute("data-theme")||systemTheme()));
+  btn.addEventListener("click",function(){
+    apply(root.getAttribute("data-theme")==="light" ? "dark" : "light");
+  });
+})();
+</script>
 
 </body>
 </html>
