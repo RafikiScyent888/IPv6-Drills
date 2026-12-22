@@ -15,6 +15,16 @@ for footers, covers, overlap, width and outside fetches. Before: 0 of 103 runs u
 - **The program footer** at the end of the page, under the page's own line ("Study aid for CompTIA A+ Core 1 and Network+ students"), whose short disclaimer is the
   program footer's now.
 
+## The page opens at its top on a phone (22 December 2026)
+
+The owner: "Do the small fixes" (found in the 14 December pass, listed then, not fixed). Drawing a problem focused its answer box,
+and the first problem is drawn as the page opens; on a phone the box is below the title and the drill list, so the browser scrolled
+to it and the page opened part way down. The box now takes the focus only when the student asked for a problem (Next, Skip, a drill
+picked), never as the page opens (`opening` in the page's script). `verify/phone-open.mjs` (in all.sh, both directions): phone and
+desk, the page still at its top a second after it opens with the title on screen and nothing focused; after Skip, and after picking
+each drill in the list, the answer box (where the problem has one) has the focus. `--calibrate` plants the old focus on the first
+draw and no focus at all.
+
 ## Checks: `verify/` (need Playwright and Chromium; not needed to run the site)
 
 `bash verify/all.sh` runs the program's tools on every page (see CySA-Sims' and Network-Sims' CLAUDE.md for how each works and was

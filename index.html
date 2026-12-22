@@ -1167,13 +1167,18 @@
       nb.addEventListener('click', next);
       row.appendChild(inp); row.appendChild(chk); row.appendChild(nb);
       elEntry.appendChild(row);
-      inp.focus();
+      /* The answer box takes the focus when the student asked for a problem (Next, Skip, a drill picked), never when the page
+         opens: on a phone the box is below the title and the drill list, and focusing it scrolled the page past them, so it
+         opened part way down (22 December 2026). */
+      if(!opening) inp.focus();
     }
   }
 
+  var opening = true;
   buildChips();
   paintStats();
   next();
+  opening = false;
 })();
 </script>
 </section>
